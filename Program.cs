@@ -14,14 +14,14 @@ namespace actividad_10_14
             Console.WriteLine("Cree un diccionario de ciudades y muestre solo las claves en una línea y luego solo los valores.");
             Dictionary<int, string> ciudades = new Dictionary<int, string>();
             int clave;
-
-            for (int i = 0; i < 3; i++)
+            string nombre;
+            Console.WriteLine("ingrese la cantidad de ciudades que desea");
+            int.TryParse(Console.ReadLine(), out int lim);
+            for (int i = 0; i <lim; i++)
             {
-
-
-                Console.WriteLine($"Ingrese  ID NO.{i + 1} de 3 productos");
+                Console.WriteLine($"Ingrese codigo  NO.{i + 1} de {lim} ciudades");
                 int.TryParse(Console.ReadLine(), out clave);
-                if (producto.ContainsKey(clave))
+                if (ciudades.ContainsKey(clave))
                 {
                     Console.WriteLine("valor ya ingresado ingrese otro");
                     i--;
@@ -29,18 +29,15 @@ namespace actividad_10_14
                 }
                 else
                 {
-                    Console.WriteLine("ingrese nombre:");
+                    Console.WriteLine("ingrese nombre de la ciudad:");
                     nombre = Console.ReadLine();
-                    producto.Add(clave, nombre);
+                   ciudades.Add(clave, nombre);
 
                 }
 
             }
-            foreach (var item in producto)
-            {
-                Console.WriteLine("prodcuto Id: " + item.Key + "valor: " + item.Value);
-
-            }
+            Console.WriteLine(string.Join("codigos: " + ciudades.Keys));
+            Console.WriteLine(string.Join("ciudaddes: " + ciudades.Values));
 
         }
     }
