@@ -36,8 +36,8 @@ namespace actividad_10_14
                 }
 
             }
-            Console.WriteLine(string.Join("codigos: ", ciudades.Keys));
-            Console.WriteLine(string.Join("ciudaddes: ", ciudades.Values));
+            Console.WriteLine("codigos: ",string.Join("  ,", ciudades.Keys));
+            Console.WriteLine("ciudades: "+string.Join("  ," , ciudades.Values));
 
         }
     }
